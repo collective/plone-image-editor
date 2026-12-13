@@ -71,7 +71,6 @@ code_path = "."
 changelog = "packages/aurora-image-editor/CHANGELOG.md"
 towncrier.settings = "packages/aurora-image-editor/towncrier.toml"
 apps = ["aurora"]
-keywords = ["aurora", "plone", "image-editor", "react", "aurora-addon"]
 
 [package.publishing]
 # Use trusted publishing for this package

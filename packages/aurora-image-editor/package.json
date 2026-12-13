@@ -9,7 +9,8 @@
     "aurora",
     "plone",
     "image-editor",
-    "react"
+    "react",
+    "aurora-addon"
   ],
   "author": {
     "name": "Simples Consultoria",
