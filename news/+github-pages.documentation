@@ -1,0 +1,1 @@
+Published the documentation and the Storybooks together on GitHub Pages, deployed by a GitHub Actions workflow instead of the `gh-pages` branch: the documentation at `collective.github.io/plone-image-editor`, the Storybook at `collective.github.io/plone-image-editor/storybook`. @ericof

@@ -79,7 +79,7 @@ Volto runs at `http://localhost:3000`, and Plone Aurora at `http://localhost:310
 | `make storybook-build` | Builds the Storybooks of both apps, composed, in `.storybook-build` |
 | `make storybook-test` | Renders every story of the build, runs its play function, and checks its accessibility |
 
-The Storybook is published at [`collective.github.io/plone-image-editor`](https://collective.github.io/plone-image-editor/).
+The Storybook is published at [`collective.github.io/plone-image-editor/storybook`](https://collective.github.io/plone-image-editor/storybook/), next to this documentation.
 
 (contributing-acceptance-label)=
 

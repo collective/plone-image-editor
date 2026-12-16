@@ -3,7 +3,8 @@
 A layered, accessible image editor for Plone: images, text and shapes on a canvas, right in the image fields of your content.
 
 [![npm](https://img.shields.io/npm/v/@plone-collective/volto-image-editor)](https://www.npmjs.com/package/@plone-collective/volto-image-editor)
-[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://collective.github.io/plone-image-editor/)
+[![Documentation](https://img.shields.io/badge/-Documentation-1f6feb?logo=readthedocs&logoColor=white&style=flat-square)](https://collective.github.io/plone-image-editor/)
+[![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://collective.github.io/plone-image-editor/storybook/)
 [![Code analysis checks](https://github.com/collective/plone-image-editor/actions/workflows/main.yml/badge.svg)](https://github.com/collective/plone-image-editor/actions/workflows/main.yml)
 
 ## ✨ Features
