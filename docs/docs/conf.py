@@ -99,6 +99,9 @@ linkcheck_ignore = [
     # Ignore github.com pages with anchors
     r"https://github.com/.*#.*",
     # Ignore other specific anchors
+    # Ignore this site: the Storybook is deployed next to the documentation,
+    # only after the documentation is built and checked.
+    r"https://collective.github.io/plone-image-editor/",
 ]
 linkcheck_allowed_redirects = {  # TODO: Confirm usage of linkcheck_allowed_redirects
     # All HTTP redirections from the source URI to the canonical URI will be treated as "working".
@@ -197,7 +200,7 @@ html_theme_options = {
 
 # Announce that we have an opensearch plugin
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_use_opensearch
-html_use_opensearch = "https://plone-image-editor.readthedocs.io"
+html_use_opensearch = "https://collective.github.io/plone-image-editor"
 
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
@@ -235,7 +238,7 @@ autodoc_class_signature = "separated"
 # -- Options for sphinx_sitemap to html -----------------------------
 
 # Used by sphinx_sitemap to generate a sitemap
-html_baseurl = "https://plone-image-editor.readthedocs.io/"
+html_baseurl = "https://collective.github.io/plone-image-editor/"
 # https://sphinx-sitemap.readthedocs.io/en/latest/advanced-configuration.html#customizing-the-url-scheme
 sitemap_url_scheme = "{link}"
 sitemap_filename = "sitemap-custom.xml"
@@ -283,9 +286,9 @@ mermaid_version = "11.2.0"
 
 
 # -- OpenGraph configuration ----------------------------------
-ogp_site_url = "https://plone-image-editor.readthedocs.io/"
+ogp_site_url = "https://collective.github.io/plone-image-editor/"
 ogp_description_length = 200
-ogp_image = "https://plone-image-editor.readthedocs.io/_static/logo.svg"
+ogp_image = "https://collective.github.io/plone-image-editor/_static/logo.svg"
 ogp_site_name = "Plone Image Editor Documentation"
 ogp_type = "website"
 ogp_custom_meta_tags = [
