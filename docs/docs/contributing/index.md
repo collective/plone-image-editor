@@ -118,6 +118,10 @@ The folders of the packages also take `tests`.
 
 `uvx --prerelease=allow repoplone changelog check` lists the folders that still need a fragment.
 
+Each package keeps its own `CHANGELOG.md`.
+The `CHANGELOG.md` at the root has, for each release, a section per package, named after it, and a `Project` section for the root `news/` folder.
+The releases before 2.0 are those of `@plone-collective/volto-image-editor` alone.
+
 (contributing-stack-label)=
 
 ## Run the local stack
@@ -140,8 +144,8 @@ The four packages share one version, in `version.txt`.
 A maintainer cuts a release with repoplone.
 
 ```shell
-uvx repoplone@2.0.0a3 release --dry-run a
-uvx repoplone@2.0.0a3 release a
+uvx repoplone@2.0.0a4 release --dry-run a
+uvx repoplone@2.0.0a4 release a
 ```
 
 The first command shows the next alpha without committing, tagging, or publishing.

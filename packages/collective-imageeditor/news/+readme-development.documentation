@@ -1,0 +1,1 @@
+The development section of the README runs the `make` targets in the `backend` app of the repository, which installs and checks the add-on, instead of in the add-on's own folder, which has no `Makefile`. @ericof

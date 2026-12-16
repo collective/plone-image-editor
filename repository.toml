@@ -11,7 +11,8 @@ documentation_url = "https://github.com/collective/plone-image-editor"
 keywords = ["plone", "volto", "aurora", "aurora-addon", "image-editor"]
 
 [repository.towncrier]
-section = "Repository"
+# The heading of the repository itself in CHANGELOG.md
+section = "Project"
 settings = "towncrier.toml"
 
 # The apps that develop the packages and build the images
@@ -40,6 +41,8 @@ name = "collective.imageeditor"
 path = "packages/collective-imageeditor"
 code_path = "src/collective/imageeditor"
 changelog = "packages/collective-imageeditor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "collective.imageeditor"
 towncrier.settings = "packages/collective-imageeditor/pyproject.toml"
 apps = ["backend"]
 
@@ -53,6 +56,8 @@ name = "@plone-collective/volto-image-editor"
 path = "packages/volto-image-editor"
 code_path = "src"
 changelog = "packages/volto-image-editor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-image-editor"
 towncrier.settings = "packages/volto-image-editor/towncrier.toml"
 apps = ["volto"]
 
@@ -70,6 +75,8 @@ name = "@plone-collective/aurora-image-editor"
 path = "packages/aurora-image-editor"
 code_path = "."
 changelog = "packages/aurora-image-editor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-image-editor"
 towncrier.settings = "packages/aurora-image-editor/towncrier.toml"
 apps = ["aurora"]
 
@@ -83,6 +90,8 @@ name = "@plone-collective/image-editor-core"
 path = "packages/image-editor-core"
 code_path = "src"
 changelog = "packages/image-editor-core/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/image-editor-core"
 towncrier.settings = "packages/image-editor-core/towncrier.toml"
 apps = ["volto", "aurora"]
 

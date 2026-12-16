@@ -45,7 +45,7 @@ This repository holds four packages, released together in the same version:
 | [`@plone-collective/image-editor-core`](packages/image-editor-core) | The editor itself: React, plain CSS, its own translations. It knows nothing of Volto or Aurora. |
 | [`@plone-collective/volto-image-editor`](packages/volto-image-editor) | The Volto add-on: the file widget with the editor, and the settings and services of the site. |
 | [`@plone-collective/aurora-image-editor`](packages/aurora-image-editor) | The add-on for [Aurora](https://github.com/plone/aurora), Plone's next frontend. |
-| [`collective.imageeditor`](backend) | The Plone backend add-on: keeps the layers, removes backgrounds, and has the control panel. |
+| [`collective.imageeditor`](packages/collective-imageeditor) | The Plone backend add-on: keeps the layers, removes backgrounds, and has the control panel. |
 
 The frontend add-ons work without the backend add-on: the editor then saves the flattened image only.
 
@@ -211,12 +211,12 @@ make acceptance-aurora-test
 
 ### 🚢 Releases
 
-The four packages share one version, in `version.txt`: `2.0.0a1` for the backend, `2.0.0-alpha.1` for the npm packages.
+The four packages share one version, in `version.txt`, written the Python way for the backend add-on (such as `2.0.0a1`) and the npm way for the others (`2.0.0-alpha.1`).
 A maintainer cuts a release with [repoplone](https://github.com/plone/repoplone), which sets that version in every package, builds the changelogs from the news fragments, tags the release and creates it on GitHub:
 
 ```shell
-uvx repoplone@2.0.0a3 release --dry-run a   # the next alpha, without committing, tagging or publishing
-uvx repoplone@2.0.0a3 release a
+uvx repoplone@2.0.0a4 release --dry-run a   # the next alpha, without committing, tagging or publishing
+uvx repoplone@2.0.0a4 release a
 ```
 
 Publishing the GitHub release runs the `release.yml` workflow, which publishes `collective.imageeditor` to PyPI, and the core and both add-ons to npm, the core first.

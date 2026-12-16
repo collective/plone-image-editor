@@ -147,14 +147,19 @@ It also works under `++api++`.
 
 ## Development
 
+The add-on is developed in the [plone-image-editor](https://github.com/collective/plone-image-editor) repository, in `packages/collective-imageeditor`.
+The `backend` app of that repository, a demo Plone project, installs it with its test dependencies in `.venv`, at the root of the repository, and runs its checks.
+In `backend/`:
+
 ```shell
-make install          # Plone and the add-on, with test dependencies, in .venv
+make install          # Plone, the demo project and the add-on, with test dependencies, in ../.venv
 make install-rembg    # Optional: rembg and onnxruntime
-make create-site      # A Volto site with the add-on installed
+make create-site      # A Volto site with the demo project and the add-on installed
 make start            # http://localhost:8080
-make test             # Tests
-make test-coverage    # Tests, with coverage (100 percent, branch coverage)
+make test             # The tests of the add-on and of the demo project
+make test-coverage    # The add-on's, with coverage (100 percent, branch coverage)
 make lint             # ruff, pyroma, check-python-versions, zpretty
+make check-pragmas    # Every coverage pragma has a reason
 make format
 make typecheck
 make i18n             # Update the message catalogs
