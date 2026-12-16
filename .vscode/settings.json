@@ -1,5 +1,4 @@
 {
-  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
   "eslint.workingDirectories": [
     "./packages/image-editor-core",
     "./packages/volto-image-editor",
