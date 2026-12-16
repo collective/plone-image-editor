@@ -11,7 +11,7 @@ myst:
 
 The `image_design` field and `@plone-collective/image-editor-core` share a single JSON Schema (Draft 2020-12) located at:
 
-- `backend/src/collective/imageeditor/design/schema.json`
+- `packages/collective-imageeditor/src/collective/imageeditor/design/schema.json`
 - `packages/image-editor-core/schema.json` (exported as `@plone-collective/image-editor-core/schema.json`)
 
 ## Top-level document

@@ -8,5 +8,8 @@ node_modules
 /.storybook-build/
 packages/image-editor-core/dist
 
+# The virtual environment of the backend app and the docs
+/.venv/
+
 # Local Claude context (not for sharing)
 .claude/

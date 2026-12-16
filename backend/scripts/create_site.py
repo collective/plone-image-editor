@@ -1,10 +1,10 @@
-"""Create a Volto site with collective.imageeditor installed.
+"""Create the demo site: a Volto site with collective.imageeditor installed.
 
 Run with ``make create-site``; set ``DELETE_EXISTING=1`` to recreate it.
 """
 
 from AccessControl.SecurityManagement import newSecurityManager
-from collective.imageeditor.interfaces import IBrowserLayer
+from demo.interfaces import IBrowserLayer
 from Products.CMFPlone.factory import _DEFAULT_PROFILE
 from Products.CMFPlone.factory import addPloneSite
 from Testing.makerequest import makerequest
@@ -56,8 +56,6 @@ if site_id in app.objectIds() and DELETE_EXISTING:
 if site_id not in app.objectIds():
     site = addPloneSite(app, site_id, **payload)
     transaction.commit()
-    site.portal_setup.runAllImportStepsFromProfile(
-        "profile-collective.imageeditor:default"
-    )
+    site.portal_setup.runAllImportStepsFromProfile("profile-demo:default")
     transaction.commit()
     app._p_jar.sync()

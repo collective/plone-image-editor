@@ -21,9 +21,10 @@ The repository is a [repoplone](https://github.com/plone/repoplone) monorepo.
 
 | Folder | Holds |
 | --- | --- |
-| `backend/` | The backend add-on `collective.imageeditor`, with its own virtual environment. |
+| `backend/` | The backend app: `demo`, a Plone project that installs `collective.imageeditor`. |
 | `volto/` | The Volto app that develops the Volto add-on, with Volto checked out in `volto/core`. |
 | `aurora/` | The Plone Aurora app that develops the Aurora add-on. |
+| `packages/collective-imageeditor/` | The backend add-on `collective.imageeditor`. |
 | `packages/image-editor-core/` | The editor, shared by both add-ons. |
 | `packages/volto-image-editor/` | The Volto add-on. |
 | `packages/aurora-image-editor/` | The Aurora add-on. |
@@ -51,7 +52,7 @@ cd plone-image-editor
 make install
 ```
 
-`make install` installs the backend in `backend/.venv`, both apps, and the build of the core.
+`make install` installs the backend app and the add-on in `.venv`, at the root of the repository, both apps, and the build of the core.
 
 Create a site once, then start the backend and a frontend, each in its own terminal session.
 
@@ -85,7 +86,7 @@ The Storybook is published at [`collective.github.io/plone-image-editor`](https:
 ## Run the acceptance tests
 
 The acceptance tests of both apps use Playwright.
-They run against the acceptance server of `collective.imageeditor`, which `make acceptance-backend-start` starts from `backend/` on port 55001.
+They run against the acceptance server of the demo project, which `make acceptance-backend-start` starts from `backend/` on port 55001.
 
 ```shell
 make -C volto install-acceptance
@@ -105,7 +106,7 @@ Changes to the repository itself go in the root `news/` folder.
 
 | Package | Folder |
 | --- | --- |
-| `collective.imageeditor` | `backend/news/` |
+| `collective.imageeditor` | `packages/collective-imageeditor/news/` |
 | `@plone-collective/volto-image-editor` | `packages/volto-image-editor/news/` |
 | `@plone-collective/aurora-image-editor` | `packages/aurora-image-editor/news/` |
 | `@plone-collective/image-editor-core` | `packages/image-editor-core/news/` |

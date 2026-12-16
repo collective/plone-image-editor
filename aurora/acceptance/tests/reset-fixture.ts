@@ -13,10 +13,10 @@ function getDefaultApiURL() {
 
 const ROBOT_HEADERS = { Accept: 'text/xml', 'content-type': 'text/xml' };
 
-// The acceptance server runs the acceptance layer of collective.imageeditor
+// The acceptance server runs the acceptance layer of the demo project
 // (see `backend`'s `acceptance-backend-start`), so we reset the ZODB to that
 // layer's baseline between tests via RobotRemote.
-const TESTING_LAYER = 'collective.imageeditor.testing.ACCEPTANCE_TESTING';
+const TESTING_LAYER = 'demo.testing.ACCEPTANCE_TESTING';
 
 const SETUP_BODY = `<?xml version="1.0"?><methodCall><methodName>run_keyword</methodName><params><param><value><string>remote_zodb_setup</string></value></param><param><value><array><data><value><string>${TESTING_LAYER}</string></value></data></array></value></param></params></methodCall>`;
 

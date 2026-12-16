@@ -14,7 +14,7 @@ keywords = ["plone", "volto", "aurora", "aurora-addon", "image-editor"]
 section = "Repository"
 settings = "towncrier.toml"
 
-# The backend add-on, collective.imageeditor, is developed in its own folder.
+# The apps that develop the packages and build the images
 [[app]]
 name = "backend"
 type = "python-plone"
@@ -33,13 +33,14 @@ type = "node-aurora"
 path = "aurora"
 changelog_package = "@plone-collective/aurora-image-editor"
 
+# The packages, each in packages/, and the apps that install them
 [[package]]
 type = "python-plone"
 name = "collective.imageeditor"
-path = "backend"
+path = "packages/collective-imageeditor"
 code_path = "src/collective/imageeditor"
-changelog = "backend/CHANGELOG.md"
-towncrier.settings = "backend/pyproject.toml"
+changelog = "packages/collective-imageeditor/CHANGELOG.md"
+towncrier.settings = "packages/collective-imageeditor/pyproject.toml"
 apps = ["backend"]
 
 [package.publishing]

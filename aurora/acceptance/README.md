@@ -1,7 +1,7 @@
 # Playwright acceptance tests
 
 End-to-end acceptance tests driven by [Playwright](https://playwright.dev/),
-running against the acceptance server of `collective.imageeditor`, started
+running against the acceptance server of the demo project, started
 from `../backend` (with `RobotRemote` enabled, so the backend can be reset
 between tests) and a running Aurora frontend.
 
@@ -12,7 +12,7 @@ They live in `tests/` and are configured through
 
 - `tests/reset-fixture.ts` — `setup`/`teardown` helpers that call `RobotRemote`
   to reset the backend ZODB to the baseline of
-  `collective.imageeditor.testing.ACCEPTANCE_TESTING`: a Volto site with the
+  `demo.testing.ACCEPTANCE_TESTING`: a Volto site with the
   add-on installed.
 - `tests/test.ts` — the extended `test`/`expect`. Provides an auto `resetBackend`
   fixture that tears down and sets up the backend around every test.

@@ -38,9 +38,9 @@ export PLONE_VERSION := $(call setting,.components[] | select(.name == "backend"
 
 DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
 
-# The Plone site of the backend in `../backend`, with collective.imageeditor
+# The Plone site of the demo project in `../backend`, with collective.imageeditor
 PLONE_API_PATH ?= http://localhost:8080/Plone
-# The Plone site of the acceptance server of collective.imageeditor, in
+# The Plone site of the acceptance server of the demo project, in
 # `../backend`. The tests call it directly; the frontend reaches it through its
 # proxy, as in production.
 API_PATH ?= http://127.0.0.1:55001/plone
