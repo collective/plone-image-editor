@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 
-BACKEND = Path(__file__).parent.parent
+PACKAGE_FOLDER = Path(__file__).parent.parent
 
 REQUIRED: tuple[str, ...] = (
     "collective/imageeditor/py.typed",
@@ -29,7 +29,7 @@ def wheel_names(tmp_path_factory) -> set[str]:
     assert uv is not None, "uv is needed to build the wheel"
     out = tmp_path_factory.mktemp("dist")
     subprocess.run(  # noqa: S603 - fixed command, no user input
-        [uv, "build", "--wheel", "--out-dir", str(out), str(BACKEND)],
+        [uv, "build", "--wheel", "--out-dir", str(out), str(PACKAGE_FOLDER)],
         check=True,
         capture_output=True,
     )

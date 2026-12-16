@@ -8,7 +8,7 @@ from plone.app.testing import PloneSandboxLayer
 from plone.testing.zope import WSGI_SERVER_FIXTURE
 from typing import Any
 
-import collective.imageeditor
+import demo
 
 
 class Layer(PloneSandboxLayer):
@@ -21,23 +21,23 @@ class Layer(PloneSandboxLayer):
         import plone.restapi
 
         self.loadZCML(package=plone.restapi)
-        self.loadZCML(package=collective.imageeditor)
+        self.loadZCML(package=demo)
 
     def setUpPloneSite(self, portal: Any) -> None:
-        applyProfile(portal, "collective.imageeditor:default")
+        applyProfile(portal, "demo:default")
 
 
 FIXTURE = Layer()
 
 INTEGRATION_TESTING = IntegrationTesting(
     bases=(FIXTURE,),
-    name="Collective.ImageEditorLayer:IntegrationTesting",
+    name="DemoLayer:IntegrationTesting",
 )
 
 
 FUNCTIONAL_TESTING = FunctionalTesting(
     bases=(FIXTURE, WSGI_SERVER_FIXTURE),
-    name="Collective.ImageEditorLayer:FunctionalTesting",
+    name="DemoLayer:FunctionalTesting",
 )
 
 
@@ -52,15 +52,11 @@ class AcceptanceLayer(PloneSandboxLayer):
     defaultBases = (FIXTURE,)
 
     def setUpZope(self, app: Any, configurationContext: Any) -> None:
-        """Load plone.volto, and add the virtual host monster that the
-        frontends' proxy relies on.
+        """Add the virtual host monster that the frontends' proxy relies on.
 
         :param app: The Zope application root.
         :param configurationContext: The ZCML configuration context.
         """
-        import plone.volto
-
-        self.loadZCML(package=plone.volto)
         AppInitializer(app).install_virtual_hosting()
 
     def setUpPloneSite(self, portal: Any) -> None:
@@ -78,7 +74,7 @@ ACCEPTANCE_FIXTURE = AcceptanceLayer()
 # sets up (tests/acceptance).
 ACCEPTANCE_INTEGRATION_TESTING = IntegrationTesting(
     bases=(ACCEPTANCE_FIXTURE,),
-    name="Collective.ImageEditorLayer:AcceptanceIntegrationTesting",
+    name="DemoLayer:AcceptanceIntegrationTesting",
 )
 
 # Not listed in the pytest fixtures (tests/conftest.py): only the robot server
@@ -89,5 +85,5 @@ ACCEPTANCE_TESTING = FunctionalTesting(
         REMOTE_LIBRARY_BUNDLE_FIXTURE,
         WSGI_SERVER_FIXTURE,
     ),
-    name="Collective.ImageEditorLayer:AcceptanceTesting",
+    name="DemoLayer:AcceptanceTesting",
 )

@@ -11,10 +11,11 @@ documentation_url = "https://github.com/collective/plone-image-editor"
 keywords = ["plone", "volto", "aurora", "aurora-addon", "image-editor"]
 
 [repository.towncrier]
-section = "Repository"
+# The heading of the repository itself in CHANGELOG.md
+section = "Project"
 settings = "towncrier.toml"
 
-# The backend add-on, collective.imageeditor, is developed in its own folder.
+# The apps that develop the packages and build the images
 [[app]]
 name = "backend"
 type = "python-plone"
@@ -33,13 +34,16 @@ type = "node-aurora"
 path = "aurora"
 changelog_package = "@plone-collective/aurora-image-editor"
 
+# The packages, each in packages/, and the apps that install them
 [[package]]
 type = "python-plone"
 name = "collective.imageeditor"
-path = "backend"
+path = "packages/collective-imageeditor"
 code_path = "src/collective/imageeditor"
-changelog = "backend/CHANGELOG.md"
-towncrier.settings = "backend/pyproject.toml"
+changelog = "packages/collective-imageeditor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "collective.imageeditor"
+towncrier.settings = "packages/collective-imageeditor/pyproject.toml"
 apps = ["backend"]
 
 [package.publishing]
@@ -52,6 +56,8 @@ name = "@plone-collective/volto-image-editor"
 path = "packages/volto-image-editor"
 code_path = "src"
 changelog = "packages/volto-image-editor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-image-editor"
 towncrier.settings = "packages/volto-image-editor/towncrier.toml"
 apps = ["volto"]
 
@@ -69,6 +75,8 @@ name = "@plone-collective/aurora-image-editor"
 path = "packages/aurora-image-editor"
 code_path = "."
 changelog = "packages/aurora-image-editor/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-image-editor"
 towncrier.settings = "packages/aurora-image-editor/towncrier.toml"
 apps = ["aurora"]
 
@@ -82,6 +90,8 @@ name = "@plone-collective/image-editor-core"
 path = "packages/image-editor-core"
 code_path = "src"
 changelog = "packages/image-editor-core/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/image-editor-core"
 towncrier.settings = "packages/image-editor-core/towncrier.toml"
 apps = ["volto", "aurora"]
 

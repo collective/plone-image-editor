@@ -7,23 +7,24 @@ myst:
     "keywords": "Plone, image editor, contributing, development, release"
 ---
 
-# Contribute to Plone Image Editor
+# 🤝 Contribute to Plone Image Editor
 
 This guide shows you how to set up the repository for development, check a change, and release the packages.
 The repository is [`collective/plone-image-editor`](https://github.com/collective/plone-image-editor).
 
 (contributing-layout-label)=
 
-## Find your way around
+## 🧭 Find your way around
 
 The repository is a [repoplone](https://github.com/plone/repoplone) monorepo.
 `repository.toml` lists its components and packages, and the `Makefile` and the CI read their settings from it.
 
 | Folder | Holds |
 | --- | --- |
-| `backend/` | The backend add-on `collective.imageeditor`, with its own virtual environment. |
+| `backend/` | The backend app: `demo`, a Plone project that installs `collective.imageeditor`. |
 | `volto/` | The Volto app that develops the Volto add-on, with Volto checked out in `volto/core`. |
 | `aurora/` | The Plone Aurora app that develops the Aurora add-on. |
+| `packages/collective-imageeditor/` | The backend add-on `collective.imageeditor`. |
 | `packages/image-editor-core/` | The editor, shared by both add-ons. |
 | `packages/volto-image-editor/` | The Volto add-on. |
 | `packages/aurora-image-editor/` | The Aurora add-on. |
@@ -34,7 +35,7 @@ The `Makefile` at the root runs the targets of each folder.
 
 (contributing-prerequisites-label)=
 
-## Install the prerequisites
+## 📋 Install the prerequisites
 
 -   Node.js 24, with pnpm through Corepack
 -   Make, Git, and [jq](https://jqlang.org/)
@@ -43,7 +44,7 @@ The `Makefile` at the root runs the targets of each folder.
 
 (contributing-install-label)=
 
-## Install and start
+## 🚀 Install and start
 
 ```shell
 git clone https://github.com/collective/plone-image-editor.git
@@ -51,7 +52,7 @@ cd plone-image-editor
 make install
 ```
 
-`make install` installs the backend in `backend/.venv`, both apps, and the build of the core.
+`make install` installs the backend app and the add-on in `.venv`, at the root of the repository, both apps, and the build of the core.
 
 Create a site once, then start the backend and a frontend, each in its own terminal session.
 
@@ -67,7 +68,7 @@ Volto runs at `http://localhost:3000`, and Plone Aurora at `http://localhost:310
 
 (contributing-checks-label)=
 
-## Check a change
+## ✅ Check a change
 
 | Command | Checks |
 | --- | --- |
@@ -82,10 +83,10 @@ The Storybook is published at [`collective.github.io/plone-image-editor`](https:
 
 (contributing-acceptance-label)=
 
-## Run the acceptance tests
+## 🧪 Run the acceptance tests
 
 The acceptance tests of both apps use Playwright.
-They run against the acceptance server of `collective.imageeditor`, which `make acceptance-backend-start` starts from `backend/` on port 55001.
+They run against the acceptance server of the demo project, which `make acceptance-backend-start` starts from `backend/` on port 55001.
 
 ```shell
 make -C volto install-acceptance
@@ -96,16 +97,51 @@ make acceptance-volto-test
 
 `make acceptance-aurora-dev-start` and `make acceptance-aurora-test` do the same for Plone Aurora.
 
+(contributing-docs-label)=
+
+## 📚 Update the documentation
+
+The documentation is a Sphinx project in `docs/`, written in MyST Markdown.
+It builds with the virtual environment of the backend app, `.venv` at the root of the repository.
+
+```shell
+make docs-install
+make docs-livehtml
+```
+
+`make docs-livehtml` serves the documentation at `http://localhost:8050`, and rebuilds it when a page changes.
+Before you push, run the checks of CI from the `docs/` folder.
+
+```shell
+make -C docs build
+make -C docs vale
+make -C docs linkcheckbroken
+```
+
+The screenshots in `docs/docs/_static/screenshots/` are generated, never captured by hand.
+`docs/scripts/capture_screenshots.py` creates an Image with a three-layer design through the REST API, then photographs the editor and the control panel in Volto and in Plone Aurora.
+Start the backend and both apps, each in its own terminal session, then run the script.
+
+```shell
+make backend-create-site
+make backend-start
+make volto-start
+make aurora-start
+make docs-screenshots
+```
+
+To capture one frontend only, run `uv run --script docs/scripts/capture_screenshots.py volto` or `aurora`.
+
 (contributing-news-label)=
 
-## Add a news fragment
+## 📰 Add a news fragment
 
 Each change needs a news fragment in the `news/` folder of the package it changes.
 Changes to the repository itself go in the root `news/` folder.
 
 | Package | Folder |
 | --- | --- |
-| `collective.imageeditor` | `backend/news/` |
+| `collective.imageeditor` | `packages/collective-imageeditor/news/` |
 | `@plone-collective/volto-image-editor` | `packages/volto-image-editor/news/` |
 | `@plone-collective/aurora-image-editor` | `packages/aurora-image-editor/news/` |
 | `@plone-collective/image-editor-core` | `packages/image-editor-core/news/` |
@@ -117,9 +153,13 @@ The folders of the packages also take `tests`.
 
 `uvx --prerelease=allow repoplone changelog check` lists the folders that still need a fragment.
 
+Each package keeps its own `CHANGELOG.md`.
+The `CHANGELOG.md` at the root has, for each release, a section per package, named after it, and a `Project` section for the root `news/` folder.
+The releases before 2.0 are those of `@plone-collective/volto-image-editor` alone.
+
 (contributing-stack-label)=
 
-## Run the local stack
+## 🐳 Run the local stack
 
 `docker-compose.yml` runs the backend image and both frontend images behind Traefik.
 
@@ -133,14 +173,14 @@ Volto then answers at `http://plone-image-editor.localhost`, and Plone Aurora at
 
 (contributing-release-label)=
 
-## Release the packages
+## 🚢 Release the packages
 
 The four packages share one version, in `version.txt`.
 A maintainer cuts a release with repoplone.
 
 ```shell
-uvx repoplone@2.0.0a3 release --dry-run a
-uvx repoplone@2.0.0a3 release a
+uvx repoplone@2.0.0a4 release --dry-run a
+uvx repoplone@2.0.0a4 release a
 ```
 
 The first command shows the next alpha without committing, tagging, or publishing.

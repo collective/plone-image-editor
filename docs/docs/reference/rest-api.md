@@ -7,7 +7,7 @@ myst:
     "keywords": "REST API, @image-editor-settings, @remove-background, @@image-design-asset"
 ---
 
-# REST API reference
+# 🔌 REST API reference
 
 `collective.imageeditor` exposes two REST API endpoints and one asset streaming view.
 

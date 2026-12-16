@@ -1,0 +1,1 @@
+Moved the package to `packages/collective-imageeditor`, in the repoplone 2.x layout; the `backend` app of the repository installs it from there. The acceptance layer of the Volto and Aurora apps moved to that app, so `collective.imageeditor.testing` keeps only the integration and functional layers. @ericof

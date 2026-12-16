@@ -25,9 +25,15 @@ endif
 
 PLONE_SITE_ID=Plone
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-PACKAGE_NAME := collective.imageeditor
+REPOSITORY_FOLDER=$(realpath $(BACKEND_FOLDER)/..)
 
-VENV_FOLDER=$(BACKEND_FOLDER)/.venv
+# The demo project in this folder, and the add-on it installs
+PACKAGE_NAME := demo
+ADDON_NAME := collective.imageeditor
+ADDON_FOLDER := $(REPOSITORY_FOLDER)/packages/collective-imageeditor
+
+# The virtual environment is at the root of the repository
+VENV_FOLDER=$(REPOSITORY_FOLDER)/.venv
 export VIRTUAL_ENV=$(VENV_FOLDER)
 BIN_FOLDER=$(VENV_FOLDER)/bin
 
@@ -56,6 +62,9 @@ help: ## This help message
 debug-settings:  ## Debug settings
 	@echo "PLONE_VERSION: $(PLONE_VERSION)"
 	@echo "PACKAGE_NAME: $(PACKAGE_NAME)"
+	@echo "ADDON_NAME: $(ADDON_NAME)"
+	@echo "ADDON_FOLDER: $(ADDON_FOLDER)"
+	@echo "VENV_FOLDER: $(VENV_FOLDER)"
 
 
 requirements-mxdev.txt: pyproject.toml mx.ini version.txt ## Generate constraints file
@@ -76,7 +85,14 @@ sync: $(VENV_FOLDER) ## Sync project dependencies
 .PHONY: install-rembg
 install-rembg: $(VENV_FOLDER) ## Install the optional background removal engine
 	@echo "$(GREEN)==> Install rembg$(RESET)"
-	@uv pip install -c constraints-mxdev.txt -e '.[rembg]'
+	@uv pip install -c constraints-mxdev.txt -e '$(ADDON_FOLDER)[rembg]'
+
+# The docs extra stays out of mxdev: on Plone 6.1, the constraints pin a
+# markdown-it-py that no myst-parser accepts.
+.PHONY: install-docs
+install-docs: $(VENV_FOLDER) ## Install what ../docs needs to build, in the same virtual environment
+	@echo "$(GREEN)==> Install the documentation requirements$(RESET)"
+	@uv pip install -c constraints-mxdev.txt -e '.[docs]'
 
 instance/etc/zope.ini instance/etc/zope.conf: instance.yaml ## Create instance configuration
 	@echo "$(GREEN)==> Create instance configuration$(RESET)"
@@ -91,7 +107,7 @@ install: $(VENV_FOLDER) config ## Install Plone and dependencies
 .PHONY: clean
 clean: ## Clean installation and instance
 	@echo "$(RED)==> Cleaning environment and build$(RESET)"
-	@rm -rf $(VENV_FOLDER) pyvenv.cfg .installed.cfg instance/etc .venv .pytest_cache .ruff_cache constraints* requirements*
+	@rm -rf $(VENV_FOLDER) pyvenv.cfg .installed.cfg instance/etc .pytest_cache .ruff_cache constraints* requirements*
 
 .PHONY: remove-data
 remove-data: ## Remove all content
@@ -111,41 +127,63 @@ create-site: $(VENV_FOLDER) instance/etc/zope.ini ## Create a new site from scra
 	@$(BIN_FOLDER)/zconsole run instance/etc/zope.conf ./scripts/create_site.py
 
 # QA
+# Each tool runs inside the folder it checks: ruff resolves the globs of
+# `per-file-ignores` against the current directory, not the config file.
 .PHONY: lint
-lint: ## Check the code base against Plone standards, without changing it (make format fixes it)
+lint: ## Check the demo and the add-on against Plone standards, without changing them (make format fixes them)
 	@echo "$(GREEN)==> Lint codebase$(RESET)"
-	@uvx ruff@latest check --no-fix --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx ruff@latest format --check --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx pyroma@latest -d .
-	@uvx check-python-versions@latest .
-	@uvx zpretty@latest --check src
+	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
+		echo "$(GREEN)==> Lint $${folder}$(RESET)"; \
+		(cd $${folder} && \
+			uvx ruff@latest check --no-fix . && \
+			uvx ruff@latest format --check . && \
+			uvx pyroma@latest -d . && \
+			uvx check-python-versions@latest . && \
+			uvx zpretty@latest --check src) || exit 1; \
+	done
 
 .PHONY: format
-format: ## Check and fix code base according to Plone standards
+format: ## Check and fix the demo and the add-on according to Plone standards
 	@echo "$(GREEN)==> Format codebase$(RESET)"
-	@uvx ruff@latest check --select I --fix --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx ruff@latest format --config $(BACKEND_FOLDER)/pyproject.toml
-	@uvx zpretty@latest -i src
+	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
+		echo "$(GREEN)==> Format $${folder}$(RESET)"; \
+		(cd $${folder} && \
+			uvx ruff@latest check --select I --fix . && \
+			uvx ruff@latest format . && \
+			uvx zpretty@latest -i src) || exit 1; \
+	done
 
 .PHONY: check-pragmas
-check-pragmas: ## Every coverage pragma carries a reason on the same line
+check-pragmas: ## Every coverage pragma of the add-on carries a reason on the same line
 	@echo "$(GREEN)==> Check coverage pragmas$(RESET)"
-	@$(BIN_FOLDER)/python scripts/check_pragmas.py
+	@(cd $(ADDON_FOLDER) && $(BIN_FOLDER)/python scripts/check_pragmas.py)
 
 .PHONY: typecheck
-typecheck: ## Check type annotations with mypy
+typecheck: ## Check type annotations of the demo and the add-on with mypy
 	@echo "$(GREEN)==> Typecheck$(RESET)"
-	@uvx mypy src
+	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
+		echo "$(GREEN)==> Typecheck $${folder}$(RESET)"; \
+		(cd $${folder} && uvx mypy src) || exit 1; \
+	done
 
 # i18n
 .PHONY: i18n
-i18n: $(VENV_FOLDER) ## Update locales
+i18n: $(VENV_FOLDER) ## Update the locales of the add-on
 	@echo "$(GREEN)==> Updating locales$(RESET)"
-	@$(BIN_FOLDER)/python -m $(PACKAGE_NAME).locales
+	@$(BIN_FOLDER)/python -m $(ADDON_NAME).locales
 
 # Tests
 .PHONY: test
-test: $(VENV_FOLDER) ## run tests
+test: test-addon test-demo ## Run the tests of the add-on and of the demo project
+
+.PHONY: test-addon
+test-addon: $(VENV_FOLDER) ## Run the tests of the add-on
+	@echo "$(GREEN)==> Test $(ADDON_NAME)$(RESET)"
+	@(cd $(ADDON_FOLDER) && $(BIN_FOLDER)/pytest)
+
+.PHONY: test-demo
+test-demo: $(VENV_FOLDER) ## Run the tests of the demo project
+	@echo "$(GREEN)==> Test $(PACKAGE_NAME)$(RESET)"
 	@$(BIN_FOLDER)/pytest
 
 # Acceptance
@@ -156,5 +194,8 @@ acceptance-backend-start: $(VENV_FOLDER) ## Start the acceptance server of the f
 	ZSERVER_HOST=0.0.0.0 ZSERVER_PORT=55001 $(BIN_FOLDER)/robot-server $(ACCEPTANCE_LAYER)
 
 .PHONY: test-coverage
-test-coverage: $(VENV_FOLDER) ## run tests with coverage
-	@$(BIN_FOLDER)/pytest --cov=$(PACKAGE_NAME) --cov-report term-missing
+test-coverage: $(VENV_FOLDER) ## Run the tests of the add-on with coverage, then the tests of the demo project
+	@echo "$(GREEN)==> Test $(ADDON_NAME), with coverage$(RESET)"
+	@(cd $(ADDON_FOLDER) && $(BIN_FOLDER)/pytest --cov=$(ADDON_NAME) --cov-report term-missing)
+	@echo "$(GREEN)==> Test $(PACKAGE_NAME)$(RESET)"
+	@$(BIN_FOLDER)/pytest

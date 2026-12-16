@@ -7,9 +7,11 @@ myst:
     "keywords": "configuration, settings, registry, controlpanel"
 ---
 
-# Configuration reference
+# ⚙️ Configuration reference
 
-## Frontend settings (`config.settings.imageEditor`)
+(configuration-frontend-label)=
+
+## 🖥️ Frontend settings (`config.settings.imageEditor`)
 
 | Setting | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -25,7 +27,9 @@ myst:
 | `nudge`, `bigNudge` | `number` | `1`, `10` | Keyboard arrow nudge distance, in pixels, without and with `Shift`. |
 | `snapTolerance` | `number` | `6` | Screen-pixel snap threshold for alignment guides. |
 
-## Backend registry records (`collective.imageeditor.*`)
+(configuration-backend-label)=
+
+## 🐍 Backend registry records (`collective.imageeditor.*`)
 
 Managed via **Site Setup → Image editor** (`@controlpanels/image-editor`):
 

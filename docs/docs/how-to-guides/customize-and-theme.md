@@ -1,17 +1,30 @@
 ---
 myst:
   html_meta:
-    "description": "Customize tools, color palette, theme variables, and color picker components"
-    "property=og:description": "Customize tools, color palette, theme variables, and color picker components"
-    "property=og:title": "Customize and theme"
-    "keywords": "theming, CSS custom properties, color palette, custom ColorPicker"
+    "description": "Set the defaults of the image editor in code, restyle it with CSS custom properties, and give it your own color picker."
+    "property=og:description": "Set the defaults of the image editor in code, restyle it with CSS custom properties, and give it your own color picker."
+    "property=og:title": "Customize and theme the editor"
+    "keywords": "Plone, Volto, Plone Aurora, image editor, theming, CSS custom properties, color picker"
 ---
 
-# Customize and theme
+# 🎨 Customize and theme the editor
 
-## Configure defaults in Volto
+This guide shows you how to customize the editor in the code of your project.
+You set its defaults, change its colors and sizes, and replace its color picker.
 
-Override any editor setting in `config.settings.imageEditor` inside your project's `applyConfig`:
+(customize-defaults-label)=
+
+## ⚙️ Set the defaults in code
+
+Both frontend add-ons read the defaults of the editor from `config.settings.imageEditor`.
+Set them in the configuration of your project's add-on.
+Keep the settings that another add-on set before.
+
+`````{tab-set}
+:sync-group: frontend
+
+````{tab-item} Volto
+:sync: volto
 
 ```ts
 import type { ConfigType } from '@plone/registry';
@@ -35,12 +48,47 @@ export default function applyConfig(config: ConfigType) {
   return config;
 }
 ```
+````
 
-When `collective.imageeditor` is installed on the backend, settings managed by the Site Setup control panel take precedence over frontend defaults.
+````{tab-item} Plone Aurora
+:sync: aurora
 
-## Theme with CSS custom properties
+```ts
+import type { ConfigType } from '@plone/registry';
 
-All colors, borders, radii, and panel widths are exposed as CSS custom properties on `.ie-editor`:
+export default function install(config: ConfigType) {
+  config.settings.imageEditor = {
+    ...config.settings.imageEditor,
+    tools: {
+      shapes: true,
+      backgroundRemoval: true,
+    },
+    colors: ['#000000', '#ffffff', '#8a1538', '#007eb1', '#2e8540', '#f29f05'],
+    canvasPresets: [
+      { label: 'Hero banner', width: 1600, height: 600 },
+      { label: 'Social card', width: 1200, height: 630 },
+    ],
+    fonts: ['"Open Sans", sans-serif', 'Georgia, serif'],
+    exportFormat: 'image/webp',
+    exportQuality: 85,
+  };
+  return config;
+}
+```
+````
+`````
+
+Restart the frontend to apply the change.
+{ref}`configuration-frontend-label` lists every setting.
+When `collective.imageeditor` is installed, the settings of its control panel take precedence over these defaults.
+{doc}`configure-the-editor` shows the control panel.
+
+(customize-theme-label)=
+
+## 🎨 Restyle the editor
+
+The editor exposes its colors, borders, radius, and panel widths as CSS custom properties on `.ie-editor`.
+Set them in the styles of your project.
 
 ```css
 .ie-editor {
@@ -58,9 +106,16 @@ All colors, borders, radii, and panel widths are exposed as CSS custom propertie
 }
 ```
 
-## Inject a custom ColorPicker
+(customize-color-picker-label)=
 
-`@plone-collective/volto-image-editor` automatically injects `PloneColorPicker` (backed by `@plone/components`) into `@plone-collective/image-editor-core`. If you embed `ImageEditor` directly in another React host, pass your own component via the `components` prop:
+## 🖌️ Give the editor your own color picker
+
+Each frontend add-on gives the editor the color picker of its frontend.
+Volto uses `PloneColorPicker`, built on `@plone/components`.
+Plone Aurora uses the color picker of Quanta.
+
+To embed `ImageEditor` in another React application, pass your own color picker in the `components` prop.
+A picker with a popover must render it inside `portalContainer`, the modal dialog of the editor, to be usable.
 
 ```tsx
 import { ImageEditor } from '@plone-collective/image-editor-core';

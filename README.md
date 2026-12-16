@@ -19,7 +19,7 @@ Next to the image of a content item, **Edit image** opens the editor over the pa
 - set the canvas size (with presets such as Square, Story or Open Graph), its color, or make it transparent;
 - order layers (with visible up/down arrows, drag-and-drop, or `Alt+Arrow`), hide, lock, duplicate and delete layers; **undo and redo** every change;
 - save as PNG, JPEG, WebP or **animated GIF** (preserving multi-frame animation, delays and transparency), in the format of the original by default;
-- with the [`collective.imageeditor`](backend/README.md) backend add-on: **edit the layers again** later (including `alphaMask`), **remove the background** automatically with AI (`rembg`, enabled by default when installed), and set the editor up from a **control panel**.
+- with the [`collective.imageeditor`](packages/collective-imageeditor/README.md) backend add-on: **edit the layers again** later (including `alphaMask`), **remove the background** automatically with AI (`rembg`, enabled by default when installed), and set the editor up from a **control panel**.
 
 ### ♿ Accessibility
 
@@ -45,7 +45,7 @@ This repository holds four packages, released together in the same version:
 | [`@plone-collective/image-editor-core`](packages/image-editor-core) | The editor itself: React, plain CSS, its own translations. It knows nothing of Volto or Aurora. |
 | [`@plone-collective/volto-image-editor`](packages/volto-image-editor) | The Volto add-on: the file widget with the editor, and the settings and services of the site. |
 | [`@plone-collective/aurora-image-editor`](packages/aurora-image-editor) | The add-on for [Aurora](https://github.com/plone/aurora), Plone's next frontend. |
-| [`collective.imageeditor`](backend) | The Plone backend add-on: keeps the layers, removes backgrounds, and has the control panel. |
+| [`collective.imageeditor`](packages/collective-imageeditor) | The Plone backend add-on: keeps the layers, removes backgrounds, and has the control panel. |
 
 The frontend add-ons work without the backend add-on: the editor then saves the flattened image only.
 
@@ -72,7 +72,7 @@ pip install collective.imageeditor
 pip install "collective.imageeditor[rembg]"
 ```
 
-See the [backend's README](backend/README.md) for its settings and services.
+See the [README of `collective.imageeditor`](packages/collective-imageeditor/README.md) for its settings and services.
 
 ## ⚙️ Configuration
 
@@ -144,10 +144,10 @@ The repository is a monorepo, managed with [repoplone](https://pypi.org/project/
 
 | Folder | What it is |
 | --- | --- |
-| `packages/` | The packages: `image-editor-core`, `volto-image-editor`, and `aurora-image-editor`. |
+| `packages/` | The packages: `collective-imageeditor` (the backend add-on, `collective.imageeditor`), `image-editor-core`, `volto-image-editor`, and `aurora-image-editor`. |
 | `volto/` | The Volto app that develops the Volto add-on and the core: its own pnpm workspace, with Volto 19 checked out in `volto/core` by `mrs-developer`. |
 | `aurora/` | The Plone Aurora app that develops the Aurora add-on: its own pnpm workspace, with React 19 and the released Aurora packages. |
-| `backend/` | The backend add-on, `collective.imageeditor`, with its own virtual environment. |
+| `backend/` | The backend app: `demo`, a Plone project that installs `collective.imageeditor` from `packages/`. Its virtual environment, `.venv`, is at the root of the repository, and the documentation builds with it. |
 
 The root `Makefile` runs the targets of each folder: `make help` lists them.
 
@@ -164,7 +164,7 @@ The root `Makefile` runs the targets of each folder: `make help` lists them.
 ```shell
 git clone https://github.com/collective/plone-image-editor.git
 cd plone-image-editor
-make install                 # the backend add-on in backend/.venv, and the Volto and Aurora apps, with the core's build
+make install                 # the backend app and add-on in .venv, and the Volto and Aurora apps, with the core's build
 ```
 
 ### 🚦 Start developing
@@ -202,7 +202,7 @@ Each change needs a news fragment in the `news/` folder of the package it change
 
 ```shell
 make -C volto install-acceptance  # the Playwright browser
-make acceptance-backend-start     # the acceptance server of collective.imageeditor, from backend/, on port 55001
+make acceptance-backend-start     # the acceptance server of the demo project, from backend/, on port 55001
 make acceptance-volto-dev-start
 make acceptance-volto-test        # or make -C volto ci-acceptance-test, headless
 make acceptance-aurora-dev-start  # the same, for Plone Aurora on port 3100
@@ -211,12 +211,12 @@ make acceptance-aurora-test
 
 ### 🚢 Releases
 
-The four packages share one version, in `version.txt`: `2.0.0a1` for the backend, `2.0.0-alpha.1` for the npm packages.
+The four packages share one version, in `version.txt`, written the Python way for the backend add-on (such as `2.0.0a1`) and the npm way for the others (`2.0.0-alpha.1`).
 A maintainer cuts a release with [repoplone](https://github.com/plone/repoplone), which sets that version in every package, builds the changelogs from the news fragments, tags the release and creates it on GitHub:
 
 ```shell
-uvx repoplone@2.0.0a3 release --dry-run a   # the next alpha, without committing, tagging or publishing
-uvx repoplone@2.0.0a3 release a
+uvx repoplone@2.0.0a4 release --dry-run a   # the next alpha, without committing, tagging or publishing
+uvx repoplone@2.0.0a4 release a
 ```
 
 Publishing the GitHub release runs the `release.yml` workflow, which publishes `collective.imageeditor` to PyPI, and the core and both add-ons to npm, the core first.

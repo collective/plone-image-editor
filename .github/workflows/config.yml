@@ -110,8 +110,12 @@ jobs:
               - 'aurora/**'
               - 'packages/**'
               - '.github/workflows/storybook.yml'
+            # The docs build with the backend app's environment and read the
+            # version of the add-on.
             docs:
               - 'docs/**'
+              - 'backend/**'
+              - 'packages/**'
 
       - name: Test vars
         run: |

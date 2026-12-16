@@ -10,7 +10,7 @@ It is the Aurora adapter of [`@plone-collective/image-editor-core`](../image-edi
 - An **Edit image** button below the CMS UI's file widget, for PNG, JPEG, WebP, and animated GIF images (preserving multi-frame GIF animation on export).
   The editor and its styles load only when an editor opens it.
 - Interactive client-side **magic wand** (erase/restore by color tolerance) and **brush/eraser** background masking stored non-destructively in `alphaMask`, plus visible layer reorder arrows and drag-and-drop.
-- With the [`collective.imageeditor`](../../backend) backend add-on:
+- With the [`collective.imageeditor`](../collective-imageeditor) backend add-on:
   - the layers of an Image (including `alphaMask`) are kept in its `image_design` field, so the next edit starts from them;
   - the `image_design` field shows how many layers the image keeps, with a **Forget the layers** button;
   - the editor removes the background of pictures automatically with AI (`rembg`, enabled by default when installed);

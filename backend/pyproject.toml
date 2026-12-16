@@ -1,7 +1,7 @@
 [project]
-name = "collective.imageeditor"
+name = "demo"
 dynamic = ["version"]
-description = "Plone backend for plone-image-editor: layered image designs, editor settings and background removal."
+description = "Demo project of collective.imageeditor: a Plone site to develop and try the image editor."
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
@@ -12,8 +12,6 @@ keywords = [
     "CMS",
     "Plone",
     "Python",
-    "Volto",
-    "image editor",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -30,37 +28,52 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "BTrees",
     "Products.CMFPlone",
-    "jsonschema",
+    "collective.imageeditor",
     "plone.api",
-    "plone.app.registry",
-    "plone.behavior",
-    "plone.namedfile",
     "plone.restapi",
-    "plone.schema",
+    "plone.volto",
 ]
 
 [project.optional-dependencies]
-rembg = [
-    "onnxruntime",
-    "rembg",
-]
 test = [
     "horse-with-no-namespace",
     "plone.app.contenttypes",
     "plone.app.robotframework",
     "plone.app.testing",
     "plone.restapi[test]",
-    "plone.volto",
     "pytest",
     "pytest-cov",
     "pytest-plone>=1.0.0a2",
 ]
+# The documentation in ../docs builds with the virtual environment of this app
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # required by sphinxcontrib.httpexample, remove when it migrates to
+    # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.urls]
 Homepage = "https://github.com/collective/plone-image-editor"
-PyPI = "https://pypi.org/project/collective.imageeditor"
 Source = "https://github.com/collective/plone-image-editor"
 Tracker = "https://github.com/collective/plone-image-editor/issues"
 
@@ -72,7 +85,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/collective/imageeditor/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -87,46 +100,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/collective"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/collective/plone-image-editor/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "Feature"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bugfix"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+packages = ["src/demo"]
 
 [tool.ruff]
 target-version = "py311"
@@ -196,19 +170,9 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["collective.imageeditor", "tests"]
+source_pkgs = ["demo", "tests"]
 branch = true
 parallel = true
-omit = [
-  "src/collective/imageeditor/locales/*.py",
-]
-
-# Branch coverage, enforced. Every pragma needs a same-line reason, which
-# ``make check-pragmas`` checks.
-[tool.coverage.report]
-fail_under = 100
-show_missing = true
-skip_covered = true
 
 [tool.mypy]
 python_version = "3.11"

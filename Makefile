@@ -54,7 +54,7 @@ all: install
 # And add help text after each target name starting with '\#\#'
 .PHONY: help
 help: ## This help message
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 
 .PHONY: debug-settings
 debug-settings:  ## Debug settings
@@ -171,6 +171,25 @@ i18n:  ## Update locales
 	@echo "Update locales"
 	$(MAKE) -C "./volto/" i18n
 	$(MAKE) -C "./aurora/" i18n
+
+###########################################
+# Documentation
+###########################################
+.PHONY: docs-install
+docs-install:  ## Install the documentation's requirements, in the backend's virtual environment
+	$(MAKE) -C "./docs/" install
+
+.PHONY: docs-html
+docs-html:  ## Build the documentation in docs/_build/html
+	$(MAKE) -C "./docs/" html
+
+.PHONY: docs-livehtml
+docs-livehtml:  ## Build the documentation, and rebuild it on changes, at http://localhost:8050
+	$(MAKE) -C "./docs/" livehtml
+
+.PHONY: docs-screenshots
+docs-screenshots:  ## Capture the documentation's screenshots; needs the backend, Volto and Aurora running
+	uv run --script docs/scripts/capture_screenshots.py
 
 ###########################################
 # Testing

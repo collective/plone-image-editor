@@ -6,16 +6,20 @@ ARG PLONE_VERSION
 WORKDIR /app
 
 # Built from the repository root: `docker build . -f backend/Dockerfile`.
-# collective.imageeditor goes to `src`.
+# The demo project goes to `src`, and the add-on to
+# `packages/collective-imageeditor`, where `../packages` in `mx.ini` finds it.
 COPY backend/scripts/ scripts/
 COPY backend src
+COPY packages/collective-imageeditor packages/collective-imageeditor
 
 # Install the add-on with Plone's constraints, and pre-compile the mo files.
 RUN <<EOT
     set -e
     bin/pip install mxdev uv
-    # The production image installs the add-on without its test extras.
-    sed -i 's/-e .\\[test\\]/./g' src/mx.ini
+    # The production image installs the demo and the add-on without their
+    # test extras.
+    sed -i 's/-e .\[test\]/./g' src/mx.ini
+    sed -i '/^extras = test$/d' src/mx.ini
     cd /app/src
     # Remove a virtual environment that a local build may have left.
     rm -rf .venv
