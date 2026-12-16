@@ -16,7 +16,9 @@ COPY packages/collective-imageeditor packages/collective-imageeditor
 RUN <<EOT
     set -e
     bin/pip install mxdev uv
-    # The acceptance image keeps the test extras: its layer needs them.
+    # The acceptance image keeps the test extras, which its layer needs, but
+    # not the docs extra.
+    sed -i 's/-e .\[test,docs\]/-e .[test]/g' src/mx.ini
     cd /app/src
     # Remove a virtual environment that a local build may have left.
     rm -rf .venv

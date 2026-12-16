@@ -10,6 +10,12 @@ It's generated using the `documentation_starter` template from [Cookieplone](htt
 ## Prerequisites
 
 -   [uv](https://docs.astral.sh/uv/) is the recommended tool for managing Python versions and project dependencies.
+-   GNU Make and [jq](https://jqlang.org/), as for the rest of the repository.
+
+The documentation has no virtual environment of its own.
+It builds with `.venv`, at the root of the repository, which the backend app in `../backend` installs, with the `docs` extra of `../backend/pyproject.toml`.
+`conf.py` reads the version of `collective.imageeditor` from it.
+`make install` creates or syncs it.
 
 To install uv, use the following command, or visit the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/) for alternative methods.
 
@@ -45,8 +51,8 @@ You should pay attention to errors and warnings, and suggestions may get noisy.
 make vale
 ```
 
-To delete the `docs` build directory and Python virtual environment, and reinitialize Python virtual environment, issue the following command.
-This is useful to force reinstall dependencies and purge cached files in Sphinx builds.
+To delete the `docs` build directory and sync the Python virtual environment, issue the following command.
+This is useful to purge cached files in Sphinx builds.
 
 ```shell
 make init
