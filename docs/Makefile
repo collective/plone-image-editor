@@ -11,8 +11,8 @@ GREEN=`tput setaf 2`
 RESET=`tput sgr0`
 # The documentation shares the virtual environment at the root of the
 # repository with the backend app: its dependencies are the `docs` extra of
-# backend/pyproject.toml, which backend/mx.ini installs. conf.py reads the
-# version of collective.imageeditor from it.
+# backend/pyproject.toml, which `make install-docs` in backend/ installs.
+# conf.py reads the version of collective.imageeditor from it.
 REPOSITORY_FOLDER := $(realpath ..)
 BACKEND_FOLDER  := $(REPOSITORY_FOLDER)/backend
 VENV_FOLDER     := $(REPOSITORY_FOLDER)/.venv
@@ -36,11 +36,11 @@ help:  # This help message
 
 # environment management
 $(SPHINXBUILD):
-	@$(MAKE) -C $(BACKEND_FOLDER) sync
+	@$(MAKE) -C $(BACKEND_FOLDER) install-docs
 
 .PHONY: install
 install:  ## Create the virtual environment at the root of the repository and sync the backend and docs requirements
-	@$(MAKE) -C $(BACKEND_FOLDER) sync
+	@$(MAKE) -C $(BACKEND_FOLDER) install-docs
 
 
 .PHONY: init

@@ -10,7 +10,9 @@ const read = (path: string): unknown =>
 describe('schema.json', () => {
   it('is the same as the backend copy', () => {
     expect(read('../../schema.json')).toEqual(
-      read('../../../collective-imageeditor/src/collective/imageeditor/design/schema.json'),
+      read(
+        '../../../collective-imageeditor/src/collective/imageeditor/design/schema.json',
+      ),
     );
   });
 });

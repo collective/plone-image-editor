@@ -17,8 +17,8 @@ RUN <<EOT
     set -e
     bin/pip install mxdev uv
     # The production image installs the demo and the add-on without their
-    # test and docs extras.
-    sed -i 's/-e .\[test,docs\]/./g' src/mx.ini
+    # test extras.
+    sed -i 's/-e .\[test\]/./g' src/mx.ini
     sed -i '/^extras = test$/d' src/mx.ini
     cd /app/src
     # Remove a virtual environment that a local build may have left.
