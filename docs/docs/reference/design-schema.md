@@ -7,7 +7,7 @@ myst:
     "keywords": "JSON schema, image_design, alphaMask, layers"
 ---
 
-# Design JSON schema
+# 🧾 Design JSON schema
 
 The `image_design` field and `@plone-collective/image-editor-core` share a single JSON Schema (Draft 2020-12) located at:
 

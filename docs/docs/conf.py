@@ -4,10 +4,10 @@
 
 # -- Path setup --------------------------------------------------------------
 
-from datetime import datetime
-
-from packaging.version import Version
 from collective.imageeditor import __version__
+from datetime import datetime
+from packaging.version import Version
+
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -24,7 +24,7 @@ author = "Simples Consultoria"
 trademark_name = "simplesconsultoria"
 now = datetime.now()
 year = str(now.year)
-copyright = year
+copyright = year  # noQA: A001
 
 
 # The version info for the project you're documenting, acts as replacement for
@@ -305,7 +305,12 @@ notfound_template = "404.html"
 
 # -- sphinx-reredirects configuration ----------------------------------
 # https://documatt.com/sphinx-reredirects/usage.html
-redirects = {}
+redirects = {
+    # Pages that moved when the installation guides split by frontend
+    "how-to-guides/install-and-configure": "install-backend.html",
+    "how-to-guides/install-in-aurora": "install-aurora.html",
+    "tutorials/getting-started": "first-layered-image.html",
+}
 
 
 # -- sphinx-tippy configuration ----------------------------------
@@ -361,7 +366,7 @@ source_replacements = {
 
 
 # Finally, configure app attributes.
-def setup(app):
+def setup(app) -> None:
     app.add_config_value("source_replacements", {}, True)
     app.connect("source-read", source_replace)
     # For sphinx.ext.ifconfig

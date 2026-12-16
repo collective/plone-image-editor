@@ -7,9 +7,11 @@ myst:
     "keywords": "architecture, image-editor-core, collective.imageeditor, alphaMask, GIF"
 ---
 
-# Architecture
+# 🏗️ Architecture
 
-## Four-package split
+(architecture-packages-label)=
+
+## 📦 Four-package split
 
 This repository separates the editing engine from Plone frontend adapters and backend persistence:
 
@@ -18,7 +20,25 @@ This repository separates the editing engine from Plone frontend adapters and ba
 3. **`@plone-collective/aurora-image-editor`**: Adapter for Plone Aurora (`@plone/cmsui`, React 19) using resource routes and the exact same core editor.
 4. **`collective.imageeditor`**: Plone 6 backend add-on providing the `image_design` behavior, SHA-256 deduplicated blob asset storage, Site Setup control panel, `@image-editor-settings`, and optional `[rembg]` `@remove-background`.
 
-## Non-destructive designs and `alphaMask`
+```{mermaid}
+:alt: The Volto and Plone Aurora add-ons both use the core editor. The Volto add-on calls the REST API of collective.imageeditor, and the Plone Aurora add-on calls it through the resource routes of the Plone Aurora app.
+:caption: How the four packages work together
+
+flowchart LR
+    core["@plone-collective/image-editor-core<br/>the editor"]
+    volto["@plone-collective/volto-image-editor"]
+    aurora["@plone-collective/aurora-image-editor"]
+    routes["Resource routes<br/>of the Plone Aurora app"]
+    backend["collective.imageeditor<br/>on the Plone site"]
+    volto --> core
+    aurora --> core
+    volto -- REST API --> backend
+    aurora --> routes -- REST API --> backend
+```
+
+(architecture-designs-label)=
+
+## 🧱 Non-destructive designs and `alphaMask`
 
 When an editor saves an image, two artifacts are produced:
 
@@ -35,7 +55,9 @@ When `collective.imageeditor` saves `image_design`, every `data:` URL in `src`, 
 
 On read, the REST API serializer expands `asset:<sha256>` into `<item URL>/@@image-design-asset/<sha256>`, streamed with immutable cache headers and `X-Content-Type-Options: nosniff`.
 
-## Animated GIF export pipeline
+(architecture-gif-label)=
+
+## 🎞️ Animated GIF export pipeline
 
 Static PNG, JPEG, and WebP exports draw the layer stack once onto an HTML5 `<canvas>`. When exporting a GIF (`format === 'image/gif'` or `format === 'auto'` with an animated GIF layer):
 
@@ -44,7 +66,9 @@ Static PNG, JPEG, and WebP exports draw the layer stack once onto an HTML5 `<can
 3. Each frame renders the full layer stack (crops, rotations, filters, `alphaMask`, text, and shapes) onto a canvas.
 4. `encodeGif` reduces each frame to a palette of 256 colors (median cut) (reserving index `0` for transparency when present) and writes a looping GIF89a binary with original frame delays.
 
-## Accessibility model
+(architecture-accessibility-label)=
+
+## ♿ Accessibility model
 
 - Native `<dialog>` (`showModal()`) handles focus trapping, inert background, and focus restoration to the opener button.
 - Popovers (such as `PloneColorPicker`) portal into the `<dialog>` element so they remain interactive in the browser's top layer.

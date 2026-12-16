@@ -1,49 +1,94 @@
 ---
 myst:
   html_meta:
-    "description": "Edit layers, text, shapes, crops, filters, and animated GIFs"
-    "property=og:description": "Edit layers, text, shapes, crops, filters, and animated GIFs"
+    "description": "Add and arrange layers, style text, crop and adjust pictures, and edit animated GIFs in the image editor."
+    "property=og:description": "Add and arrange layers, style text, crop and adjust pictures, and edit animated GIFs in the image editor."
     "property=og:title": "Edit images, layers, and GIFs"
-    "keywords": "layers, text, shapes, crop, filters, animated GIF"
+    "keywords": "Plone, image editor, layers, crop, GIF"
 ---
 
-# Edit images, layers, and GIFs
+# 🧱 Edit images, layers, and GIFs
 
-## Working with layers
+This guide shows you how to compose an image from layers, crop and adjust its pictures, and edit animated GIFs.
+Open the editor with {guilabel}`Edit image`, below the image field of a content item.
 
-- **Add layers**: Use the top toolbar to add images from your computer (or drag-and-drop / paste images from the clipboard), pick existing images from the Plone site, insert text, or add vector shapes.
-- **Reorder layers**: In the **Layers** panel (top layer first):
-  - Select the **up** / **down** chevron buttons on any row.
-  - Drag a row by its grip handle to drop it above or below another layer.
-  - Use `Alt+ArrowUp` / `Alt+ArrowDown` in the layers list, or `Ctrl+]` / `Ctrl+[` anywhere in the editor.
-- **Hide & lock**: Toggle visibility (eye icon) or lock a layer (padlock icon) to prevent accidental moves or edits.
-- **Move, resize, rotate**: Drag on the canvas with snapping guides (hold `Alt` to bypass snapping, `Shift` to constrain axis), use arrow keys (`Shift+Arrow` for larger steps), or type exact pixel values in the **Properties** panel.
+```{image} /_static/screenshots/volto-editor.png
+:alt: The image editor, with the toolbar at the top, the Layers list on the left, the canvas in the middle, and the properties of the selected layer on the right.
+```
 
-## Styling text and colors
+(edit-images-add-label)=
 
-Select a text layer to edit its content, font family, size, line height, bold/italic/underline/strikethrough, alignment, text color, and highlight color.
+## ➕ Add layers
 
-Colors use Plone's `@plone/components` ColorPicker with:
+Use the toolbar at the top of the editor.
 
-- Quick swatches from the site palette (`settings.colors`)
-- Interactive saturation/brightness area (`ColorArea`)
-- Hue slider (`ColorSlider`)
-- Direct hex input (`ColorField`)
+-   {guilabel}`Add an image from your computer` adds a picture as a new layer.
+    You can also drop a picture on the canvas, or paste one from the clipboard.
+-   {guilabel}`Add an image from the site` adds a picture of an Image of the site.
+-   {guilabel}`Add text` adds a text layer.
+-   {guilabel}`Add a shape` adds a rectangle, an ellipse, a triangle, an arrow, a line, or a star.
 
-## Cropping and adjustments
+(edit-images-arrange-label)=
 
-Select an image layer and select **Crop** (or double-click the image) to open the crop frame:
+## 🗂️ Arrange layers
 
-- Choose a preset aspect ratio (`Free`, `Original`, `1:1`, `4:3`, `3:4`, `16:9`, `9:16`).
-- Move the frame with pointer or arrow keys; resize with handles or `Alt+Arrow`.
-- Press `Enter` or select **Apply crop** to commit, or `Escape` to cancel.
-- Adjust **Brightness**, **Contrast**, **Saturation**, **Hue**, and **Blur** non-destructively in the **Adjustments** section.
+The {guilabel}`Layers` list shows the top layer first.
 
-## Editing animated GIFs
+-   To reorder a layer, select the up or down arrow of its row, or drag the row by its grip.
+-   With the keyboard, press {kbd}`Alt+ArrowUp` or {kbd}`Alt+ArrowDown` in the list, or {kbd}`Ctrl+]` or {kbd}`Ctrl+[` anywhere in the editor.
+-   To hide a layer, select its eye button.
+-   To keep a layer from moving, select its padlock button.
 
-Animated GIFs work as first-class layers:
+(edit-images-move-label)=
 
-1. Upload a `.gif` to an Image field or add a `.gif` layer onto the canvas.
-2. Crop, rotate, apply color adjustments, edit its background mask, or overlay text and shapes.
-3. Keep the canvas **Output format** as **Same as the original** (`auto`) or explicitly select **GIF**.
-4. Select **Save**: the editor decodes every frame of the animated GIF, composites all layers on every frame, and encodes a looping GIF89a preserving delays and transparency.
+## ↔️ Move, resize, and rotate
+
+-   Drag a layer on the canvas.
+    Snapping guides help you align it.
+    Hold {kbd}`Alt` to move it without snapping, or {kbd}`Shift` to keep it on one axis.
+-   Press the arrow keys to move the selected layer by one pixel, or {kbd}`Shift` with an arrow key to move it by ten.
+-   Type exact values in the {guilabel}`Position and size` section of the side panel.
+
+(edit-images-text-label)=
+
+## 🔤 Style text
+
+Select a text layer.
+The side panel shows its content, font, size, line height, style, alignment, color, and highlight.
+
+The color pickers show the colors of the site palette first.
+In Volto, they are the color pickers of `@plone/components`, with a color area, a hue slider, and a hex field.
+In Plone Aurora, they are the color pickers of Quanta.
+
+(edit-images-crop-label)=
+
+## ✂️ Crop and adjust a picture
+
+1.  Select a picture layer, then {guilabel}`Crop` in the side panel.
+    You can also double-click the picture.
+1.  Choose an aspect ratio: {guilabel}`Free`, {guilabel}`Original`, `1:1`, `4:3`, `3:4`, `16:9`, or `9:16`.
+1.  Drag the frame or its handles.
+    With the keyboard, the arrow keys move the frame, and {kbd}`Alt` with an arrow key resizes it.
+1.  Select {guilabel}`Apply crop`, or press {kbd}`Enter`.
+    Press {kbd}`Escape` to cancel.
+
+```{image} /_static/screenshots/editor-crop.png
+:alt: The crop frame over a picture layer, with the aspect ratio choices and the Apply crop button in the side panel.
+```
+
+In the {guilabel}`Adjustments` section, change the brightness, contrast, saturation, hue, and blur of the picture.
+The adjustments never change the stored picture.
+
+(edit-images-gif-label)=
+
+## 🎞️ Edit an animated GIF
+
+An animated GIF is a layer like any other picture.
+
+1.  Upload a GIF to the image field, or add a GIF as a layer.
+1.  Crop it, rotate it, adjust its colors, edit its background, or add text and shapes over it.
+1.  Keep the {guilabel}`Output format` of the canvas at {guilabel}`Same as the original`, or choose {guilabel}`GIF`.
+1.  Select {guilabel}`Save`.
+
+The editor draws every layer on every frame of the GIF.
+It saves a looping GIF that keeps the delays between frames and the transparency.

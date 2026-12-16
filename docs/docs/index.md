@@ -1,79 +1,136 @@
 ---
 myst:
   html_meta:
-    "description": "A layered, accessible image editor for Plone (Volto and Aurora) with background removal, magic wand, and animated GIF support."
-    "property=og:description": "A layered, accessible image editor for Plone (Volto and Aurora) with background removal, magic wand, and animated GIF support."
+    "description": "Plone Image Editor adds a layered, accessible image editor to the image fields of Plone sites with Volto or Plone Aurora."
+    "property=og:description": "Plone Image Editor adds a layered, accessible image editor to the image fields of Plone sites with Volto or Plone Aurora."
     "property=og:title": "Plone Image Editor"
-    "keywords": "Plone, Volto, Aurora, Image Editor, documentation, collective.imageeditor"
+    "keywords": "Plone, Volto, Plone Aurora, image editor, collective.imageeditor"
 ---
 
-# Plone Image Editor
+# 🖼️ Plone Image Editor
 
-**Plone Image Editor** is a layered, accessible image editor for {term}`Plone` frontends ({term}`Volto` and {term}`Aurora`), paired with the optional [`collective.imageeditor`](https://github.com/collective/plone-image-editor/tree/main/backend) backend add-on.
+Plone Image Editor adds a layered image editor to the image fields of Plone sites.
+Editors select {guilabel}`Edit image` next to an image field, and the editor opens over the page.
 
-Editors select **Edit image** right next to an image field to compose images, text, and shapes on a canvas, crop and adjust pictures, remove or refine backgrounds with AI, magic wand, and brush tools, edit animated GIFs, and save both the flattened image and its editable layers.
+```{image} /_static/screenshots/volto-editor.png
+:alt: The image editor in Volto, with a photo, a star, and a headline as three layers, and the properties of the headline in the side panel.
+```
 
-## Key capabilities
+With the editor, you can:
 
-- **Layered canvas**: Combine uploaded, pasted, dropped, or site images, styled text, and vector shapes (rectangle, ellipse, triangle, arrow, line, star) with snapping guides, undo/redo, lock/hide, and visible arrow buttons plus drag-and-drop layer ordering.
-- **Native Plone ColorPicker**: Uses `@plone/components` color pickers with site palette swatches inside the editor's modal dialog.
-- **Background removal & mask refinement**: Automatic server-side background removal via `rembg` (enabled by default when installed), plus client-side **Magic Wand** (erase & restore by color tolerance) and **Brush / Eraser** stored non-destructively in `alphaMask`.
-- **Animated GIF support**: Edit animated GIFs (crop, filters, text, shapes, masks) and export multi-frame animated GIFs preserving frame delays and transparency.
-- **Small & lazy-loaded**: `@plone-collective/image-editor-core` has zero runtime dependencies besides React and loads only when an editor opens it.
-- **Accessible by design**: Native modal `<dialog>`, full keyboard workflows, ARIA live announcements, forced-colors and `prefers-reduced-motion` support.
+-   🧱 Combine pictures, text, and shapes as layers on a canvas, and reorder, hide, or lock them.
+-   ✂️ Crop, rotate, and adjust the brightness, contrast, saturation, hue, and blur of a picture.
+-   🪄 Remove the background of a picture automatically, or erase and restore it with a magic wand and a brush.
+-   🎞️ Edit animated GIFs, and keep their animation.
+-   💾 Save the flattened image, and keep its layers to edit them again later.
 
-## Documentation map
+The editor works with the keyboard and with screen readers.
 
-- **{doc}`tutorials/index`**: Step-by-step walkthrough to install and make your first layered edit.
-- **{doc}`how-to-guides/index`**: Practical guides for installation, editing layers and GIFs, background removal, and theming/customization.
-- **{doc}`concepts/index`**: How the four-package architecture, design JSON, `alphaMask` blob storage, and GIF pipeline work.
-- **{doc}`reference/index`**: Configuration options, REST API endpoints, design JSON schema, and `@plone-collective/image-editor-core` API.
-- **{doc}`contributing/index`**: Set up the repository, check a change, and release the packages.
+(index-frontend-label)=
+
+## 🧭 Choose your frontend
+
+A Plone site runs one frontend: Volto or Plone Aurora.
+Plone Image Editor has an add-on for each.
+Install only the add-on of the frontend your site runs.
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🌋 Volto
+:link: how-to-guides/install-volto
+:link-type: doc
+:img-top: /_static/screenshots/volto-image-field.png
+:img-alt: The edit form of an Image in Volto, with the Edit image button below the image.
+
+Install `@plone-collective/volto-image-editor`, for sites on Volto 18 or 19.
+```
+
+```{grid-item-card} 🌅 Plone Aurora
+:link: how-to-guides/install-aurora
+:link-type: doc
+:img-top: /_static/screenshots/aurora-image-field.png
+:img-alt: The edit form of an Image in Plone Aurora, with the Edit image button below the image.
+
+Install `@plone-collective/aurora-image-editor`, for sites on Plone Aurora 1.0, in alpha.
+```
+````
+
+Both add-ons work alone.
+The editor then saves the flattened image only.
+The backend add-on, `collective.imageeditor`, keeps the layers of an image and removes backgrounds on the server.
+It also adds a control panel for the editor.
+{doc}`how-to-guides/install-backend` shows how.
+
+(index-packages-label)=
+
+## 📦 Packages
+
+The project publishes four packages, released together with the same version.
+
+| Package | What it is | License |
+| --- | --- | --- |
+| `@plone-collective/volto-image-editor` | The add-on for sites with Volto | MIT |
+| `@plone-collective/aurora-image-editor` | The add-on for sites with Plone Aurora | MIT |
+| `collective.imageeditor` | The backend add-on: keeps the layers, removes backgrounds, and has the control panel | GPL version 2 |
+| `@plone-collective/image-editor-core` | The editor itself, shared by both frontend add-ons | MIT |
+
+The core comes with either frontend add-on.
+You do not install it yourself.
+
+(index-docs-label)=
+
+## 📚 Documentation
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🎓 Tutorials
+:link: tutorials/index
+:link-type: doc
+
+Run the demo of this repository and make your first layered image.
+```
+
+```{grid-item-card} 🛠️ How-to guides
+:link: how-to-guides/index
+:link-type: doc
+
+Install the add-ons, edit images, remove backgrounds, configure the editor, and upgrade from 1.x.
+```
+
+```{grid-item-card} 📖 Reference
+:link: reference/index
+:link-type: doc
+
+The settings, the REST API, the design JSON schema, and the API of the core.
+```
+
+```{grid-item-card} 💡 Concepts
+:link: concepts/index
+:link-type: doc
+
+How the packages fit together, and how a design keeps its layers.
+```
+````
+
+To work on this project, read {doc}`contributing/index`.
 
 ```{toctree}
-:caption: Tutorials
 :maxdepth: 2
 :hidden: true
 
 tutorials/index
-```
-
-```{toctree}
-:caption: How-to guides
-:maxdepth: 2
-:hidden: true
-
 how-to-guides/index
-```
-
-```{toctree}
-:caption: Concepts
-:maxdepth: 2
-:hidden: true
-
+reference/index
 concepts/index
 ```
 
 ```{toctree}
-:caption: Reference
-:maxdepth: 2
-:hidden: true
-
-reference/index
-```
-
-```{toctree}
-:caption: Glossary
+:caption: Appendices
 :maxdepth: 1
 :hidden: true
 
-glossary
-```
-
-```{toctree}
-:caption: Contributing
-:maxdepth: 2
-:hidden: true
-
 contributing/index
+glossary
 ```

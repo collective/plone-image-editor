@@ -1,41 +1,69 @@
 ---
 myst:
   html_meta:
-    "description": "Remove and refine image backgrounds with AI, magic wand, and brush tools"
-    "property=og:description": "Remove and refine image backgrounds with AI, magic wand, and brush tools"
+    "description": "Remove the background of a picture in the image editor, and refine it with the magic wand and the brush."
+    "property=og:description": "Remove the background of a picture in the image editor, and refine it with the magic wand and the brush."
     "property=og:title": "Remove and refine backgrounds"
-    "keywords": "background removal, rembg, magic wand, eraser, alphaMask"
+    "keywords": "Plone, image editor, background removal, rembg, magic wand"
 ---
 
-# Remove and refine backgrounds
+# 🪄 Remove and refine backgrounds
 
-Every image layer includes a **Background** section in the **Properties** panel combining server-side AI background removal with client-side pixel refinement.
+This guide shows you how to remove the background of a picture layer, and how to refine the result by hand.
+Select a picture layer: the {guilabel}`Background` section of the side panel has the tools.
 
-## Automatic AI background removal
+The editor never changes the picture itself.
+It keeps what you erase in the {term}`alpha mask` of the layer.
+You can restore it at any time.
 
-When `collective.imageeditor[rembg]` is installed and **Background removal** is enabled in Site Setup (on by default):
+(remove-backgrounds-auto-label)=
 
-1. Select an image layer.
-2. Select **Remove background**.
-3. The backend runs `rembg` (`@remove-background`) and the editor stores the resulting cutout non-destructively as the layer's `alphaMask`, keeping the original picture intact.
+## 🤖 Remove a background automatically
 
-Because the original image is preserved, you can immediately refine missed edges or erased details with the magic wand and restore brush.
+Automatic removal needs `collective.imageeditor` with its `rembg` extra on the server, and {guilabel}`Background removal` checked in its control panel.
+{doc}`install-backend` shows how.
 
-## Magic wand & eraser (works with or without backend AI)
+1.  Select a picture layer.
+1.  Select {guilabel}`Remove background`.
 
-Select **Magic wand & eraser** on any image layer to enter interactive mask editing mode:
+The server removes the background with rembg.
+The editor keeps the result as the alpha mask of the layer.
+Refine the edges it missed with the magic wand and the brush.
 
-- **Wand erase**: Hover over the image to preview the contiguous color region (outlined in red), then select it to make that region transparent. Adjust **Tolerance** (0–100%) to narrow or widen color matching.
-- **Wand restore**: Hover over an erased area (shown faintly through the ghost preview) and select it to restore that color region back to opaque.
-- **Eraser (brush)**: Paint directly to erase pixels. Choose **Brush size** (1 to 150 pixels) and **Brush shape** (**Circle** or **Square**).
-- **Restore brush**: Paint over transparent areas to bring back the original pixels.
+(remove-backgrounds-refine-label)=
 
-Every magic-wand selection and brush stroke is an individual undo step (`Ctrl+Z` / `Ctrl+Shift+Z`). Press `Escape` or select **Done** to return to normal layer editing.
+## 🪄 Refine with the magic wand and the brush
 
-## Restoring the original background
+The magic wand and the brush work without the backend add-on.
 
-Select **Restore background** at any time to clear the layer's `alphaMask` and restore the full original image.
+1.  Select a picture layer, then {guilabel}`Magic wand & eraser`.
+1.  Choose a tool.
+
+    | Tool | What it does |
+    | --- | --- |
+    | {guilabel}`Wand erase` | Hover over the picture to see the region of similar color, outlined in red, then select it to make it transparent. |
+    | {guilabel}`Wand restore` | Select an erased region to make it opaque again. |
+    | {guilabel}`Eraser` | Paint to erase pixels. |
+    | {guilabel}`Restore brush` | Paint over transparent pixels to bring the picture back. |
+
+1.  Set the {guilabel}`Tolerance` of the wand, from 0 to 100 percent, to widen or narrow the region it selects.
+    For the brushes, set the {guilabel}`Brush size`, from 1 to 150 pixels, and its {guilabel}`Brush shape`, a circle or a square.
+1.  Select {guilabel}`Done`, or press {kbd}`Escape`.
+
+```{image} /_static/screenshots/editor-background.png
+:alt: The magic wand and eraser mode of the editor, with the Wand erase, Wand restore, Eraser, and Restore brush tools, and the Tolerance slider.
+```
+
+Each selection of the wand, and each stroke of a brush, is a step that {kbd}`Ctrl+Z` undoes and {kbd}`Ctrl+Shift+Z` redoes.
+
+(remove-backgrounds-restore-label)=
+
+## ↩️ Restore the background
+
+Select {guilabel}`Restore background`.
+The editor clears the alpha mask of the layer, and the whole picture shows again.
 
 ```{tip}
-To preserve transparency when saving an edited image with a removed background, set the canvas background to **Transparent** and export as **PNG**, **WebP**, or **GIF** (JPEG flattens transparency onto white).
+To keep the transparency in the saved image, set the background of the canvas to transparent, and save as PNG, WebP, or GIF.
+JPEG has no transparency, and fills it with white.
 ```

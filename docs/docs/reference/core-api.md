@@ -7,7 +7,7 @@ myst:
     "keywords": "image-editor-core, React API, exportDesign, decodeGif, floodFillMask"
 ---
 
-# Core package API (`@plone-collective/image-editor-core`)
+# ⚛️ Core package API (`@plone-collective/image-editor-core`)
 
 ## `<ImageEditor />`
 
