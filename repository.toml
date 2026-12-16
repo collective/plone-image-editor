@@ -8,7 +8,7 @@ version_format = "semver"
 container_images_prefix = "ghcr.io/collective/plone-image-editor"
 description = "A layered, accessible image editor for the image fields of Plone content, in Volto and Aurora sites."
 documentation_url = "https://github.com/collective/plone-image-editor"
-keywords = ["plone", "volto", "aurora", "aurora-addon", "image-editor"]
+keywords = ["plone", "volto", "volto-addon", "aurora", "aurora-addon", "image-editor"]
 
 [repository.towncrier]
 # The heading of the repository itself in CHANGELOG.md

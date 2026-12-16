@@ -13,6 +13,7 @@ keywords = [
     "Plone",
     "Python",
     "Volto",
+    "Aurora",
     "image editor",
 ]
 classifiers = [
