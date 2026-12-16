@@ -1,1 +1,0 @@
-The backend container image installs the add-on without its test extras, and the acceptance image without the docs extra: the `sed` that removes them from `mx.ini` matched nothing. @ericof

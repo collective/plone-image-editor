@@ -1,1 +1,0 @@
-Added `AGENTS.md`, the guidance for coding agents, with `CLAUDE.md` as a link to it; it replaces the GitHub Copilot instructions in `.github/instructions`. `make help` lists the targets whose names have digits, such as `make i18n`. @ericof

@@ -1,1 +1,0 @@
-The test that keeps `schema.json` the same as the backend's copy reads it from `packages/collective-imageeditor`, where the backend add-on moved. @ericof

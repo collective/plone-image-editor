@@ -1,1 +1,0 @@
-Updated `repository.toml` to repoplone 2.0.0a4: the components became apps, the add-ons got their listing metadata (description, keywords and a screenshot), and the release workflow reads the file with repoplone 2.0.0a4. @ericof

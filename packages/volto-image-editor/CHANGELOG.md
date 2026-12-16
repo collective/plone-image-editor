@@ -8,6 +8,39 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0-alpha.1 (2026-12-16)
+
+
+### Breaking
+
+- Removed the settings of the old cropper from `config.settings.imageEditor` (`aspectRatio`, `imageRestriction`, `stencilType`, `minWidth`, `minHeight`, `maxCropWidth`, `maxCropHeight`, `scalable`, `stencilGrid`, `minScale`, `maxScale`) and the `react-advanced-cropper` dependency. `config.settings.imageEditor` now takes the editor's settings, such as `tools`, `canvasPresets` or `maxCanvasSize`; see the README. @Humanaice 
+
+
+### Feature
+
+- Added the Plone ColorPicker integration, visible layer reorder arrows and drag-and-drop, magic-wand and brush alpha-mask tools, animated GIF support, expanded Storybook stories, and Sphinx documentation. @Humanaice 
+- Kept the layers of an image, to edit them again, on sites with the `collective.imageeditor` backend add-on, which also offers background removal and a control panel. @Humanaice 
+- Replaced the crop dialog with a layered image editor: add images from the computer or the site, text and shapes; move, resize, rotate, crop, flip and adjust each layer; undo and redo; and work by keyboard and screen reader. The editor loads only when it is opened. @Humanaice 
+
+
+### Bugfix
+
+- Named the file widget's drop zone with the text it shows, such as "Replace existing file", so that a voice command with that text reaches it. @Humanaice 
+
+
+### Internal
+
+- Moved the stories of the editor's panels to the core, whose stories are in the Aurora app's Storybook. @Humanaice [#37](https://github.com/collective/plone-image-editor/issues/37)
+- Developed and tested the add-on with Volto 19.8.3, whose Volto app installs one webpack only: `webpack` is pinned to Volto's catalog, as the Storybook build breaks when two copies meet. @Humanaice [#37](https://github.com/collective/plone-image-editor/issues/37)
+- Moved the Volto app that develops the add-on to `volto/`, and dropped release-it: repoplone releases the packages. @Humanaice [#37](https://github.com/collective/plone-image-editor/issues/37)
+- Kept development paths out of the published package: its `tsconfig.json` maps only the add-on itself, as Volto applies the paths of an installed add-on to the site's build, and the paths into this repository's Volto are in `tsconfig.dev.json`. The package lists its `files`, so it no longer ships its stories, and it has a README again. @Humanaice [#37](https://github.com/collective/plone-image-editor/issues/37)
+- Bundled the React of the Volto project with the editor's core, through `razzle.extend.js`: in this repository, the core is shared with the Plone Aurora app, whose React 19 could otherwise reach the editor. @Humanaice [#38](https://github.com/collective/plone-image-editor/issues/38)
+
+
+### Tests
+
+- Ran the acceptance tests against `collective.imageeditor`, with Volto reaching the backend through its proxy, as in production, and tested that the layers of a saved image come back in the next edit, and that a canvas preset added in the control panel sizes the saved image. @Humanaice [#37](https://github.com/collective/plone-image-editor/issues/37)
+
 ## 1.3.0 (2026-11-10)
 
 

@@ -1,1 +1,0 @@
-Converted the backend to the repoplone 2.x layout: `backend/` is now the demo project, `demo`, which installs `collective.imageeditor` from `packages/collective-imageeditor`, runs its tests with its own and builds the container images. The virtual environment is `.venv`, at the root of the repository, and the VS Code settings follow the new layout. @ericof

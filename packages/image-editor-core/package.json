@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/image-editor-core",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "A layered, accessible image editor for Plone frontends: the host-neutral core shared by the Volto and Aurora add-ons.",
   "license": "MIT",
   "type": "module",
